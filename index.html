@@ -59,6 +59,12 @@ body.open .veil{opacity:1;pointer-events:auto}body.open .menu{opacity:1;transfor
 
 /* home hero */
 .hero{position:relative;height:min(100svh,940px);min-height:600px;overflow:hidden}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:50%;top:51.7%;width:min(760px,53vw);height:min(455px,50.5%);translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(225,252,173,1),rgba(225,252,173,.55) 45%,rgba(225,252,173,0));opacity:.9;pointer-events:none;animation:glow 7s ease-in-out infinite alternate}
+@keyframes glow{from{scale:.94;opacity:.75}to{scale:1.06;opacity:.95}}
+@media (max-width:700px){.hero::before{width:120vw;height:46%}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
 .ring{position:absolute;inset:0}
 .orb{position:absolute;left:50%;top:52%;border-radius:50%;overflow:hidden;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);transition:width .5s,height .5s,margin .5s,box-shadow .4s;box-shadow:0 10px 30px rgba(8,20,18,.08)}
 .orb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
