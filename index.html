@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noeul Lee — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm, quietly confident studio portfolio — Web UX/UI & K-beauty
+IDEA: a ring of work, like product samples laid around a single statement
+PICTURE: ten circular project covers orbiting the hero; one big circle per project as you scroll
+COLOUR and TYPE: white, Black Feather #081412, Celery #E1FCAD point; Instrument Serif + Geist (from Figma Home v3)
+LAYOUT: Figma Section 4 — hero ring, pinned project focus, detail case studies, celery footer card
+*/
+:root{--bg:#fff;--ink:#081412;--mute:#6B7672;--line:#DDE3E0;--cel:#E1FCAD;--serif:"Instrument Serif",Georgia,serif;--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--pad:clamp(16px,2vw,28px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.lbl{font-size:13px;color:var(--mute)}
+
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);opacity:0;transition:opacity .3s;z-index:-1}
+body.sc .hd::before{opacity:1}
+.logo{font:400 28px/1 var(--serif);display:flex;gap:6px;align-items:flex-start}
+.logo sup{font:400 11px var(--sans);color:var(--mute)}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.status i{width:7px;height:7px;border-radius:50%;background:#9BE15D;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.menu-btn{justify-self:end;display:flex;align-items:center;gap:10px;background:var(--cel);border-radius:999px;padding:11px 18px;font-weight:500;font-size:14px;min-height:44px;transition:transform .3s}
+.menu-btn:hover{transform:scale(1.04)}
+.menu-btn b{display:grid;gap:5px;width:14px}.menu-btn b::before,.menu-btn b::after{content:"";height:1.4px;background:currentColor}
+.talk.hide{opacity:0;pointer-events:none;transform:translateY(10px)}
+.talk{transition:opacity .3s,transform .3s;position:fixed;left:var(--pad);bottom:var(--pad);z-index:40;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 22px 8px 8px;font-size:14px;font-weight:500;min-height:46px;transition:transform .3s}
+.talk:hover{transform:translateY(-2px)}
+.talk span{width:30px;height:30px;border-radius:50%;background:var(--cel);display:grid;place-items:center}
+.talk svg{width:11px;height:15px;fill:var(--ink)}
+
+/* menu */
+.veil{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.menu{position:fixed;top:14px;right:14px;z-index:61;width:min(380px,calc(100vw - 28px));background:var(--cel);border-radius:28px;padding:26px 30px 28px;transform:translateY(-12px) scale(.97);transform-origin:top right;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.7,.2,1)}
+body.open .veil{opacity:1;pointer-events:auto}body.open .menu{opacity:1;transform:none;pointer-events:auto}
+.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.menu-top button{font-weight:500;font-size:14px;min-height:44px}
+.menu nav a{display:flex;align-items:baseline;gap:12px;font:400 48px/1.05 var(--serif);padding:2px 0}
+.menu nav a small{font:400 12px var(--sans);color:var(--mute)}
+.menu nav a:hover{font-style:italic}
+.menu hr{border:0;border-top:1px solid rgba(8,20,18,.22);margin:22px 0 16px}
+.menu .soc{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.menu .mail{display:inline-block;margin-top:12px;font:400 24px var(--serif);text-decoration:underline;text-underline-offset:4px}
+
+/* home hero */
+.hero{position:relative;height:min(100svh,940px);min-height:600px;overflow:hidden}
+.ring{position:absolute;inset:0}
+.orb{position:absolute;left:50%;top:52%;border-radius:50%;overflow:hidden;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);transition:width .5s,height .5s,margin .5s,box-shadow .4s;box-shadow:0 10px 30px rgba(8,20,18,.08)}
+.orb img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.orb:hover{--d:calc(var(--d0) * 1.35);z-index:3;box-shadow:0 20px 50px rgba(8,20,18,.18)}
+.orb:hover img{transform:scale(1.08)}
+.orb-tag{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 6px;white-space:nowrap;font-size:13px;font-weight:500;color:var(--ink);background:var(--cel);border-radius:999px;padding:8px 14px;opacity:0;transition:opacity .3s,translate .3s;pointer-events:none;z-index:4;box-shadow:0 6px 16px rgba(8,20,18,.1)}
+.orb-w{z-index:1}.orb-w:hover,.orb-w.act{z-index:5}
+.orb-w.act .orb-tag{opacity:1;translate:-50% 0}.orb-w.act .orb{--d:calc(var(--d0) * 1.35)}
+.orb-w{position:absolute;left:0;top:0}
+.orb-w:hover .orb-tag{opacity:1;translate:-50% 0}
+.statement{position:absolute;left:50%;top:52%;translate:-50% -50%;text-align:center;width:min(760px,86vw);z-index:2}
+.statement h1{font:400 clamp(34px,4.2vw,58px)/1.04 var(--serif);margin:14px 0 18px;letter-spacing:-.01em;text-wrap:balance}
+.statement em{font-style:italic}
+.see{font-size:13px;color:var(--mute)}.see u{color:var(--ink);text-underline-offset:3px}.see:hover u{text-decoration-thickness:2px}
+.wk-h{padding:120px var(--pad) 0;text-align:center}.wk-h h1{font:400 clamp(56px,8vw,112px)/1 var(--serif);margin:10px 0 12px}.wk-h h1 em{font-size:.4em;vertical-align:top;color:var(--mute)}
+.scroll-hint{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 12px);font-size:13px;color:var(--mute)}
+
+/* focus */
+.focus{position:relative;height:calc(var(--n) * min(80svh,720px) + min(100svh,940px))}
+.stage{position:sticky;top:0;height:min(100svh,940px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:56px;padding:90px var(--pad) 60px;overflow:hidden}
+.index{display:grid;gap:4px;align-self:center}
+.index button{display:flex;align-items:center;gap:12px;text-align:left;min-height:32px;color:var(--mute);font-size:14px;transition:color .3s}
+.index button i{font-style:normal;color:#B4BDB9;font-size:12px;width:26px}
+.index button.on{color:var(--ink)}
+.index button.on span{font:italic 400 24px var(--serif);background:var(--cel);border-radius:999px;padding:0 14px}
+.big{display:block;position:relative;width:min(520px,42vw,calc(min(100svh,940px) - 200px));min-width:180px;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 24px 60px rgba(8,20,18,.12)}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.big img.on{opacity:1;transform:none}
+.big::after{content:attr(data-t) '  →';position:absolute;left:50%;bottom:14%;translate:-50% 8px;background:var(--cel);color:var(--ink);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;white-space:nowrap;opacity:0;transition:.3s}
+.big:hover::after,.big:focus-visible::after{opacity:1;translate:-50% 0}
+@media (hover:none){.big::after{opacity:1;translate:-50% 0}}
+.ghost{position:absolute;left:50%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;translate:-50% 0;opacity:.9}
+.ghost img{width:100%;height:100%;object-fit:cover}
+.ghost.t{bottom:calc(100% + 56px)}.ghost.b{top:calc(100% + 56px)}
+.info{align-self:center;max-width:380px}
+.info h2{font:400 clamp(40px,4vw,60px)/.95 var(--serif);margin:10px 0 14px;letter-spacing:-.01em}
+.info .c{color:var(--mute);font-size:15px}
+.info a{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:500;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:3px}
+.counter{position:absolute;right:var(--pad);bottom:30px;font-size:12px;color:var(--mute)}
+
+/* footer */
+.ft{padding:14px}
+.card{background:var(--cel);border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr auto;gap:40px 80px;min-height:492px}
+.card h2{font:400 clamp(44px,5.3vw,76px)/.96 var(--serif);margin:16px 0 36px;letter-spacing:-.01em}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:16px 26px;font-weight:500;min-height:52px;transition:transform .3s}
+.pill:hover{transform:translateY(-2px)}
+.cols{display:flex;gap:80px;padding-top:24px}
+.cols h4{margin:0 0 12px;font:400 12px var(--sans);color:var(--ink);opacity:.6}
+.cols a{display:block;font-size:15px;line-height:1.7}
+.cols a:hover{text-decoration:underline;text-underline-offset:3px}
+.fb{grid-column:1/-1;align-self:end;display:flex;gap:40px;flex-wrap:wrap;font-size:12px}
+.fb a{margin-left:auto}
+
+/* detail */
+.pg{padding-top:84px}
+.cover{position:relative;margin:0 14px;border-radius:16px;overflow:hidden;background:#eee}
+.cover img{width:100%;height:auto;animation:rise 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:scale(1.04);opacity:.4}}
+.cover h1{position:absolute;left:40px;bottom:30px;margin:0;font:400 clamp(40px,4.5vw,64px)/1 var(--serif);color:#fff}
+.cover.dark h1{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,660px) minmax(0,400px);justify-content:space-between;gap:48px;padding:120px 54px}
+.intro p{font-size:26px;line-height:1.28;margin:24px 0 0;letter-spacing:-.005em}
+.dl{margin-top:24px}
+.dl div{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+.dl dt{color:var(--mute)}.dl dd{margin:0;text-align:right;white-space:pre-line}
+.sec-h{padding:120px 40px 40px;max-width:760px}
+.sec-h .lbl{white-space:pre}
+.sec-h p{font-size:20px;line-height:1.4;margin:18px 0 0}
+.shot{display:block;width:100%;cursor:zoom-in}
+.shot img{width:100%;height:auto}
+.next{text-align:center;padding:120px var(--pad) 140px;position:relative;overflow:hidden}
+.next .row{display:flex;align-items:center;justify-content:center;gap:clamp(24px,8vw,120px);margin:36px 0 30px}
+.next .sm{display:block;flex:none;width:140px;aspect-ratio:1;border-radius:50%;overflow:hidden;opacity:.55;transition:opacity .3s}
+.next .sm:hover{opacity:1}
+.next .sm img,.next .bg img{width:100%;height:100%;object-fit:cover}
+.next .bg{display:block;position:relative;width:min(360px,calc(min(100svh,940px) - 300px));min-width:200px;aspect-ratio:1;border-radius:50%;overflow:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.next .bg:hover{transform:scale(1.04)}
+.next .vw{position:absolute;left:50%;bottom:16%;translate:-50% 8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;background:var(--cel);border-radius:999px;padding:10px 20px;font-weight:500;font-size:14px}
+.next .bgw{position:relative;flex:none}
+.next .bgw:hover .vw,.next .bg:focus-visible+.vw{opacity:1;translate:-50% 0;pointer-events:auto}
+@media (hover:none){.next .vw{opacity:1;translate:-50% 0;pointer-events:auto}}
+.next h2{font:400 56px/1 var(--serif);margin:0 0 10px}
+.next .sml{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:6px}
+.next .sml a{padding:12px 8px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s}
+.next .sml a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.97);overflow:auto;display:none;cursor:zoom-out}
+.lb.on{display:block}
+.lb img{width:min(1440px,100%);margin:0 auto}
+.lb button{position:fixed;top:14px;right:14px;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-size:14px;min-height:44px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+ .hd{grid-template-columns:1fr auto}.status{display:none}
+ .statement{width:58vw}.statement .lbl{font-size:11px}.statement h1{font-size:30px}
+ .stage{grid-template-columns:1fr;grid-template-rows:1fr auto;justify-items:center;gap:20px;padding:84px var(--pad) 96px}
+ .index{display:none}
+ .big{width:min(78vw,calc(min(100svh,940px) - 300px))}
+ .info{text-align:center;max-width:none}.info h2{font-size:44px;margin:6px 0 8px}.info a{margin-top:12px}
+ .ghost.t{bottom:calc(100% + 40px)}.ghost.b{display:none}
+ .counter{top:auto;bottom:26px}
+ .intro{grid-template-columns:1fr;padding:64px 20px;gap:40px}.intro p{font-size:21px}
+ .sec-h{padding:72px 20px 24px}.sec-h p{font-size:17px}
+ .cover h1{left:20px;bottom:16px}
+ .card{grid-template-columns:1fr;padding:28px 24px;min-height:0;gap:28px}
+ .cols{gap:56px;padding:0}
+ .fb{gap:14px 24px}
+ .next .row{gap:14px}.next .sm{width:64px}.next .bg{width:min(220px,54vw);min-width:0}.next .vw{padding:9px 16px}.next h2{font-size:40px}
+}
+@media (max-width:520px){
+ .logo{font-size:24px}
+ .talk{padding-right:18px}
+ .menu nav a{font-size:42px}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+ <a class="logo" href="#home" aria-label="Noeul Lee — home">Noeul Lee<sup>©26</sup></a>
+ <div class="status"><i></i>Booking projects for 2027</div>
+ <button class="menu-btn" id="mb" aria-expanded="false" aria-controls="menu">Menu <b></b></button>
+</header>
+<div class="veil" id="veil"></div>
+<aside class="menu" id="menu" aria-label="Menu">
+ <div class="menu-top"><span class="lbl">(Menu)</span><button id="mc">Close ×</button></div>
+ <nav>
+  <a href="#home"><small>01</small>Home</a>
+  <a href="#work"><small>02</small><em>Work</em></a>
+  <a href="mailto:noeul149@gmail.com"><small>03</small>Contact</a>
+ </nav>
+ <hr>
+ <div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></div>
+ <a class="mail" href="mailto:noeul149@gmail.com">noeul149@gmail.com</a>
+</aside>
+
+<main id="app"></main>
+
+<a class="talk" href="mailto:noeul149@gmail.com"><span><svg viewBox="0 0 12 16"><path d="M6 0C7.5 3.5 12 6.5 12 10a6 6 0 0 1-12 0C0 6.5 4.5 3.5 6 0Z"/></svg></span>Let’s talk ↗</a>
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><button id="lbc">Close ×</button><img id="lbi" alt=""></div>
+
+<script src="data.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const app=document.getElementById('app');
+const N=P.length;
+const th=p=>`${p.thumb}.jpg`;
+const footer=()=>`<footer class="ft"><div class="card">
+ <div><span class="lbl" style="color:var(--ink)">(Let’s talk)</span><h2>Open for new projects.<br>Let’s work together.</h2><a class="pill" href="mailto:noeul149@gmail.com">noeul149@gmail.com&nbsp; ↗</a></div>
+ <div class="cols"><div><h4>Work</h4><a href="#work">All work (${N})</a></div><div><h4>Social</h4><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a></div></div>
+ <div class="fb"><span>© 2026 Noeul Lee</span><span>Seoul, KR</span><a href="#top" data-top>Back to top ↑</a></div>
+</div></footer>`;
+
+let cleanup=[];
+function home(){
+ const sizes=[96,78,108,84,120,74,100,88,112,80];
+ app.innerHTML=`
+ <section class="hero" id="top">
+  <div class="ring" id="ring">${P.map((p,i)=>`<a class="orb-w" href="#${p.slug}" data-i="${i}"><span class="orb" style="--d0:${sizes[i]}px;--d:${sizes[i]}px"><img src="${th(p)}" alt="${esc(p.title)}"></span><span class="orb-tag">${esc(p.title)} &nbsp;→</span></a>`).join('')}</div>
+  <div class="statement"><div class="lbl">(Web UX/UI &amp; K-Beauty Designer, Seoul)</div>
+   <h1>I turn a brand’s <em>essence</em><br>into experiences people <em>act on.</em></h1>
+   <a class="see" href="#work">(${N}) selected projects, 2021 — 2026 &nbsp;·&nbsp; <u>View work →</u></a></div>
+  
+ </section>
+${footer()}`;
+ // ring layout + slow rotation
+ const ring=document.getElementById('ring');const ws=[...ring.children];let ang=0,raf,hover=false;
+ ring.addEventListener('pointerover',()=>hover=true);ring.addEventListener('pointerout',()=>hover=false);
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const place=()=>{const W=innerWidth,H=document.querySelector('.hero').offsetHeight;const mob=W<700;const rx=mob?W*.4:Math.min(W*.4,620),ry=mob?H*.4:H*.36;const sc=mob?.56:1;
+  ws.forEach((w,i)=>{const a=ang-Math.PI/2+i/N*Math.PI*2;const o=w.firstElementChild;o.style.setProperty('--d0',(sizes[i]*sc)+'px');if(!o.matches(':hover'))o.style.setProperty('--d',(sizes[i]*sc)+'px');w.style.transform=`translate(${W/2+Math.cos(a)*rx}px,${H*.52+Math.sin(a)*ry}px)`;});};
+ ws.forEach(w=>{const o=w.firstElementChild;w.addEventListener('pointerenter',()=>o.style.setProperty('--d',`calc(var(--d0) * 1.35)`));w.addEventListener('pointerleave',()=>o.style.removeProperty('--d'));});
+ const coarse=matchMedia('(hover: none)').matches;
+ ws.forEach(w=>w.addEventListener('click',e=>{if(coarse&&!w.classList.contains('act')){e.preventDefault();ws.forEach(x=>x.classList.remove('act'));w.classList.add('act');hover=true;}}));
+ ws.forEach(w=>{w.style.left='0';w.style.top='0';const o=w.firstElementChild;o.style.left='0';o.style.top='0';});
+ const tick=()=>{if(!hover&&!RM)ang+=.0026;place();raf=requestAnimationFrame(tick)};tick();
+ cleanup.push(()=>cancelAnimationFrame(raf));
+}
+
+function work(){
+ app.innerHTML=`<div class="wk-h"><span class="lbl">(Selected work)</span><h1>Work <em>(${N})</em></h1><span class="lbl">Scroll to browse — tap a circle to open.</span></div>
+ <section class="focus" id="wk" style="--n:${N}">
+  <div class="stage">
+   <div class="index" id="idx">${P.map((p,i)=>`<button data-i="${i}"><i>(${String(i+1).padStart(2,'0')})</i><span>${esc(p.title)}</span></button>`).join('')}</div>
+   <div style="position:relative">
+    <span class="ghost t"><img id="gt" alt=""></span>
+    <a class="big" id="big" href="#${P[0].slug}">${P.map((p,i)=>`<img src="${th(p)}" alt="${esc(p.title)}" class="${i?'':'on'}">`).join('')}</a>
+    <span class="ghost b"><img id="gb" alt=""></span>
+   </div>
+   <div class="info"><span class="lbl" id="fi">(01)</span><h2 id="ft"></h2><div class="c" id="fc"></div><a id="fl" href="#">View project →</a></div>
+   <span class="counter" id="cnt"></span>
+  </div>
+ </section>${footer()}`;
+ // focus
+ const focus=document.getElementById('wk'),imgs=[...document.querySelectorAll('#big img')],btns=[...document.querySelectorAll('#idx button')];
+ let cur=-1;const set=i=>{if(i===cur)return;cur=i;const p=P[i];imgs.forEach((m,k)=>m.classList.toggle('on',k===i));btns.forEach((b,k)=>b.classList.toggle('on',k===i));
+  fi.textContent='('+String(i+1).padStart(2,'0')+')';ft.textContent=p.title;fc.textContent=p.cat;fl.href=big.href='#'+p.slug;big.dataset.t=p.title;cnt.textContent=(i+1)+' / '+N;
+  gt.src=th(P[(i-1+N)%N]);gb.src=th(P[(i+1)%N]);};
+ const fi=document.getElementById('fi'),ft=document.getElementById('ft'),fc=document.getElementById('fc'),fl=document.getElementById('fl'),big=document.getElementById('big'),cnt=document.getElementById('cnt'),gt=document.getElementById('gt'),gb=document.getElementById('gb');
+ const onS=()=>{const r=focus.getBoundingClientRect();const t=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));set(Math.floor(t*N));};
+ addEventListener('scroll',onS,{passive:true});cleanup.push(()=>removeEventListener('scroll',onS));set(0);onS();
+ btns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;const top=focus.offsetTop+(focus.offsetHeight-innerHeight)*(i+.5)/N;scrollTo({top,behavior:'smooth'})}));
+}
+
+function detail(p){
+ const i=P.indexOf(p),prev=P[(i-1+N)%N],nx=P[(i+1)%N],after=P[(i+2)%N];
+ const cover=p.cover?`<img src="${p.slug}--cover.jpg" alt="${esc(p.title)} cover" width="${p.cover[0]}" height="${p.cover[1]}">`:`<img src="${th(p)}" alt="${esc(p.title)} cover" style="aspect-ratio:1412/860;object-fit:cover;width:100%">`;
+ app.innerHTML=`<article class="pg" id="top">
+  <div class="cover ${p.dark?'dark':''}">${cover}<h1>${esc(p.title)}</h1></div>
+  <section class="intro rv"><div><span class="lbl">Introduction</span><p>${esc(p.intro)}</p></div>
+   <div><span class="lbl">Details</span><dl class="dl">${p.details.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div></section>
+  ${p.sections.map(s=>`<section>${s.label||s.desc?`<div class="sec-h rv">${s.label?`<span class="lbl">${esc(s.label)}</span>`:''}${s.desc?`<p>${esc(s.desc)}</p>`:''}</div>`:''}
+   ${s.imgs.map(([k,w,h])=>`<button class="shot" data-src="${k.replace('/','--')}.jpg" aria-label="View larger"><img src="${k.replace('/','--')}.jpg" width="${w}" height="${h}" loading="lazy" alt="${esc(p.title)} — ${esc(s.label||'visual')}"></button>`).join('')}</section>`).join('')}
+  <section class="next"><span class="lbl">(Next project&nbsp; ${String((i+1)%N+1).padStart(2,'0')} / ${N})</span>
+   <div class="row">
+    <a class="sm" href="#${prev.slug}" aria-label="Previous: ${esc(prev.title)}"><img src="${th(prev)}" alt=""></a>
+    <div class="bgw"><a class="bg" href="#${nx.slug}"><img src="${th(nx)}" alt="${esc(nx.title)}"></a><a class="vw" href="#${nx.slug}">View project →</a></div>
+    <a class="sm" href="#${after.slug}" aria-label="Then: ${esc(after.title)}"><img src="${th(after)}" alt=""></a>
+   </div>
+   <h2>${esc(nx.title)}</h2><div class="lbl">${esc(nx.cat)}</div>
+   <div class="sml"><a href="#${prev.slug}">← ${esc(prev.title)}</a><span>·</span><a href="#${after.slug}">${esc(after.title)} →</a></div>
+  </section>
+ </article>${footer()}`;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+ document.querySelectorAll('.rv').forEach(el=>io.observe(el));cleanup.push(()=>io.disconnect());
+}
+
+function route(){
+ cleanup.forEach(f=>f());cleanup=[];document.body.classList.remove('open');
+ const h=location.hash.slice(1);const p=P.find(x=>x.slug===h);
+ if(p){detail(p);document.title=p.title+' — Noeul Lee';scrollTo(0,0);}
+ else if(h==='work'){work();document.title='Work — Noeul Lee';scrollTo(0,0);}
+ else{home();document.title='Noeul Lee — Portfolio';scrollTo(0,0);}
+}
+addEventListener('hashchange',route);route();
+const talk=document.querySelector('.talk');addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>40&&!!document.querySelector('.pg,.focus')),{passive:true});
+const chk=()=>{const f=document.querySelector('.ft');if(!f)return;talk.classList.toggle('hide',f.getBoundingClientRect().top<innerHeight-40)};addEventListener('scroll',chk,{passive:true});addEventListener('hashchange',()=>setTimeout(chk,50));
+
+// menu
+const mb=document.getElementById('mb');const toggle=o=>{document.body.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>toggle(true));document.getElementById('mc').addEventListener('click',()=>toggle(false));document.getElementById('veil').addEventListener('click',()=>toggle(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);lb.classList.remove('on')}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-top]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'})}
+ if(e.target.closest('.menu nav a'))toggle(false);
+ const sh=e.target.closest('.shot');if(sh){lbi.src=sh.dataset.src;lb.classList.add('on');lb.scrollTop=0}
+});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+}
+</script>
+</body>
+</html>
