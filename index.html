@@ -216,6 +216,7 @@ body.open .veil{opacity:1;pointer-events:auto}body.open .menu{opacity:1;transfor
  .talk{padding-right:18px}
  .menu nav a{font-size:42px}
 }
+.xbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;transition:transform .3s,background .3s}.xbtn:hover{transform:rotate(90deg);background:rgba(8,20,18,.06)}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ body.open .veil{opacity:1;pointer-events:auto}body.open .menu{opacity:1;transfor
 </header>
 <div class="veil" id="veil"></div>
 <aside class="menu" id="menu" aria-label="Menu">
- <div class="menu-top"><span class="lbl">(Menu)</span><button id="mc">Close ×</button></div>
+ <div class="menu-top"><span class="lbl">(Menu)</span><button id="mc" class="xbtn" aria-label="Close menu"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
  <nav>
   <a href="#home"><small>01</small>Home</a>
   <a href="#work"><small>02</small><em>Work</em></a>
